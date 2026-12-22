@@ -32,6 +32,7 @@ import {
 import { lean4webConfig } from '../../config'
 import ZulipIcon from '../assets/zulip.svg'
 import { codeAtom } from '../editor/code-atoms'
+import EmbedPopup, { embedHTML } from '../Popups/Embed'
 import ImpressumPopup from '../Popups/Impressum'
 import JoinCollaborationPopup from '../Popups/JoinCollaboration'
 import LoadUrlPopup from '../Popups/LoadUrl'
@@ -212,6 +213,7 @@ export function Menu({
   const [joinCollabOpen, setJoinCollabOpen] = useState(false)
 
   // state for the popups
+  const [embed, setEmbed] = useState<string>()
   const [privacyOpen, setPrivacyOpen] = useState(false)
   const [impressumOpen, setImpressumOpen] = useState(false)
   const [toolsOpen, setToolsOpen] = useState(false)
@@ -319,6 +321,16 @@ export function Menu({
             setOpenNav(false)
           }}
         />
+        {project && code !== undefined && (
+          <NavButton
+            icon={faCode}
+            text="Embed"
+            onClick={() => {
+              setEmbed(embedHTML(project.folder, code))
+              setOpenNav(false)
+            }}
+          />
+        )}
         <NavButton
           icon={faShield}
           text={'Privacy policy'}
@@ -362,6 +374,9 @@ export function Menu({
           }}
         />
       </Dropdown>
+      {embed && (
+        <EmbedPopup html={embed} handleClose={() => setEmbed(undefined)} />
+      )}
       <PrivacyPopup
         open={privacyOpen}
         handleClose={() => setPrivacyOpen(false)}
