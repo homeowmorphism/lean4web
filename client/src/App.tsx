@@ -341,7 +341,7 @@ export function App() {
       // Keeping the `code` state up-to-date with the changes in the editor
       leanMonacoEditor.editor?.onDidChangeModelContent(() => {
         const val = leanMonacoEditor.editor?.getModel()?.getValue()
-        if (val) {
+        if (val !== undefined) {
           setCode(val)
         }
       })

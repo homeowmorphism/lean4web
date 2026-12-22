@@ -47,6 +47,17 @@ The recognised settings are:
   - `abbreviationCharacter`: lead character for unicode abbreviations. values: a character. default: `\`
   - `theme`: selection between one light and dark theme. More themes are available in the settings, but they cannot be set through the URL. values: `light` or `dark`. default: `light` (TODO: infererred from browser)
 
+### Embed an editor
+
+Open the menu and choose **Embed**. Click **Copy HTML** and paste the result
+into a page that allows iframes. If the browser blocks clipboard access, copy
+the selected HTML by hand.
+
+The editor starts with the current project and a copy of the code. Readers
+can edit it and check their changes on the Lean Web server. Their edits stay
+in their own editor. To publish a later revision, copy the HTML again.
+Anyone who can read the page can also read the embedded code.
+
 ### Collaboration
 
 The collaboration feature allows to simultaneously view and edit code across multiple users. The code is still synchronised with the URL-arguments as described above, the collaboration connection simply ensures all connected browsers are updated synchonously.

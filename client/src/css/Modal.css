@@ -70,6 +70,21 @@ input[type='file'] {
   height: 10em;
 }
 
+.modal .embed-html {
+  padding: 0.75rem;
+  line-height: 1.4;
+  background: var(--vscode-editor-background);
+  color: var(--vscode-editor-foreground);
+  border: 1px solid var(--vscode-panel-border);
+  overflow-wrap: anywhere;
+}
+
+.modal .embed-html ~ output {
+  display: block;
+  min-height: 1.5em;
+  text-align: center;
+}
+
 .modal .form-error {
   color: var(--vscode-editorError-foreground);
   font-size: 14px;
